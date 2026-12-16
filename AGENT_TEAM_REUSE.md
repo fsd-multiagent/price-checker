@@ -6,12 +6,15 @@ This guide explains how to take the agent team built for Price Checker, together
 - **Updated:** 2026-12-16, for the state of `main` after issue runs, path tiers, run control and issue #102
 - **Audience:** a developer who knows Git, GitHub and Claude Code, and has not used BMAD
 
-Two routes exist:
+**Starting a new project? Use the template instead:** [fsd-multiagent/agent-team-template](https://github.com/fsd-multiagent/agent-team-template) holds the same factory with every Price Checker detail removed, plus `scripts/init_project.py` to fill in the project name and owner. Click "Use this template" and follow its README. This guide stays as the record of what the template was built from, and as the checklist for copying the factory into an existing repo.
+
+Three routes exist:
 
 | Route | Effort | When to use it |
 |---|---|---|
 | **A. Copy into a new repo** (this guide) | About half a day of setup, plus writing the new spec and rules | Works today. Later improvements here do not reach the copy |
-| **B. A reusable BMAD module** | More effort up front, with `bmad-module-builder` | Planned in `docs/automation-plan.md` §10. One update would reach every project |
+| **B. The template repo** | Minutes: "Use this template", then `scripts/init_project.py` | Done (2026-12-16). Improvements here must be copied to the template by hand |
+| **C. A reusable BMAD module** | More effort up front, with `bmad-module-builder` | Planned in `docs/automation-plan.md` §10. One update would reach every project |
 
 ## 1. What the team is
 
@@ -211,4 +214,4 @@ Price Checker's numbers, for planning: the first 27 of 32 stories took about $39
 - **Open factory work:** issue #58 (ADR numbers), #59 (learn-branch rebuild), #60 (Azure OIDC for PR plans). A resume after a pipeline change (`--adopt-pipeline`) is not built.
 - **Still to tune:** the usage-limit message patterns, which have been seen only a few times.
 - **One stack assumed:** the infrastructure stage and standards assume one VM with Docker Compose and Terraform. Other targets need `docs/standards/infrastructure.md`, `.claude/agents/devops-release.md` and `sdlc/prompts/infra.md` rewritten.
-- **No reusable module yet:** improvements made here must be copied by hand (route B).
+- **No reusable module yet:** improvements made here must be copied to the template by hand (route C would fix that).
